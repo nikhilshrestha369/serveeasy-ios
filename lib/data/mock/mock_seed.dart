@@ -87,17 +87,6 @@ const seedProviders = <SeedProvider>[
   ),
 ];
 
-const seedCategories = <String>[
-  'Cleaning',
-  'Plumbing',
-  'Electrical',
-  'Beauty',
-  'Appliance Repair',
-  'Painting',
-  'Pest Control',
-  'Moving',
-];
-
 const seedServices = <SeedService>[
   SeedService(
     'Deep Home Cleaning',
