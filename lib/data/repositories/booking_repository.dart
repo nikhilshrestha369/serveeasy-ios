@@ -115,6 +115,17 @@ class BookingRepository {
     return cached;
   }
 
+  /// Fetches one booking and publishes it, so open screens update. Used when
+  /// a push notification says a booking changed.
+  Future<void> refreshBooking(String id) async {
+    if (!_connectivity.isOnline) return;
+    try {
+      await _publish(await _api.get(id));
+    } on AppException catch (e) {
+      _log.warning('could not refresh $id', e);
+    }
+  }
+
   /// Upcoming bookings: soonest first. Past ones: most recent first.
   static Comparator<Booking> compareForTab(BookingTab tab) =>
       tab == BookingTab.upcoming
