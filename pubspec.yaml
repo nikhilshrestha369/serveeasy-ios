@@ -42,6 +42,8 @@ dependencies:
   web_socket_channel: ^3.0.3
   intl: ^0.20.2
   cached_network_image: ^4.0.3
+  serveeasy_native:
+    path: packages/serveeasy_native
   path_provider: ^2.1.6
 
 dev_dependencies:
