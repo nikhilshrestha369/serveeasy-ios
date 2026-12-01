@@ -10,15 +10,20 @@ analyzer:
 
 linter:
   rules:
-    - always_declare_return_types
-    - avoid_print
-    - avoid_dynamic_calls
-    - cancel_subscriptions
-    - close_sinks
-    - directives_ordering
-    - prefer_const_constructors
-    - prefer_final_fields
-    - prefer_final_locals
-    - prefer_single_quotes
-    - unawaited_futures
-    - use_super_parameters
+    always_declare_return_types: true
+    avoid_print: true
+    avoid_dynamic_calls: true
+    cancel_subscriptions: true
+    close_sinks: true
+    directives_ordering: true
+    prefer_const_constructors: true
+    prefer_final_fields: true
+    prefer_final_locals: true
+    prefer_single_quotes: true
+    unawaited_futures: true
+    use_super_parameters: true
+    # Off on purpose: it suggests "private named parameters"
+    # (`required this._api`), which need Dart 3.12+. Explicit
+    # `_api = api` initializers keep the code readable and buildable on
+    # older Flutter 3.x toolchains.
+    prefer_initializing_formals: false
