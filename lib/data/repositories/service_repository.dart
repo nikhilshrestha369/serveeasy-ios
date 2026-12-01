@@ -42,10 +42,11 @@ class ServiceRepository {
   Future<ServicesPage> fetchPage(
     ServiceQuery query, {
     required int page,
+    int size = pageSize,
   }) async {
     if (_connectivity.isOnline) {
       try {
-        final result = await _api.list(query, page: page, size: pageSize);
+        final result = await _api.list(query, page: page, size: size);
         await _cache.saveServiceList(
           query.cacheKey,
           result.items,
