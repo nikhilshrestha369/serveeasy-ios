@@ -689,7 +689,12 @@ class MockBackend {
         DateTime(now.year, now.month, now.day + days, hour);
     void add(int serviceIndex, DateTime start, List<BookingStatus> path) {
       final service = _services[serviceIndex];
-      final created = start.subtract(const Duration(days: 3));
+      // Created 3 days before the slot, but never in the future: a future
+      // timestamp would make every live update look stale.
+      var created = start.subtract(const Duration(days: 3));
+      if (created.isAfter(now)) {
+        created = now.subtract(const Duration(days: 1));
+      }
       var booking = Booking(
         id: 'b${_nextId()}',
         serviceId: service['id'] as String,
