@@ -80,6 +80,7 @@ Swift module.
 | Keychain | MethodChannel `com.serveeasy/keychain` | `kSecClassGenericPassword`, `AfterFirstUnlockThisDeviceOnly`; runs off the main thread with `Task.detached`, replies on the main actor |
 | Location | MethodChannel `.../location` + EventChannel `.../location/updates` | async/await around `CLLocationManager`; the stream starts on `onListen` and stops on `onCancel`; the Nearby tab cancels when it is hidden (`TickerMode`) |
 | Map | platform view `com.serveeasy/provider-map` (`UiKitView`) + per-view MethodChannel `.../provider-map/<id>` | pins sent as creation params / `update`; `pinTapped` comes back to Dart; handler removed in `deinit` |
+| Connectivity | EventChannel `com.serveeasy/connectivity` | `NWPathMonitor`; replaced the connectivity_plus package, whose current release needs Xcode 26.1+ |
 | Push | MethodChannel `com.serveeasy/push` + EventChannel `com.serveeasy/app-events` | permission, APNs token, foreground messages and taps; events before Dart listens are buffered (cold start from a tap) |
 
 Errors cross the bridge as `FlutterError` with stable codes

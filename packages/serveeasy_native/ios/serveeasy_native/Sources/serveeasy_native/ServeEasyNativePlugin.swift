@@ -6,6 +6,7 @@ import UIKit
 public final class ServeEasyNativePlugin: NSObject, FlutterPlugin {
   private let keychain = KeychainModule()
   private let location = LocationModule()
+  private let connectivity = ConnectivityModule()
 
   public static func register(with registrar: FlutterPluginRegistrar) {
     let messenger = registrar.messenger()
@@ -18,6 +19,9 @@ public final class ServeEasyNativePlugin: NSObject, FlutterPlugin {
       .setMethodCallHandler(instance.location.handle)
     FlutterEventChannel(name: LocationModule.eventChannelName, binaryMessenger: messenger)
       .setStreamHandler(instance.location)
+
+    FlutterEventChannel(name: ConnectivityModule.eventChannelName, binaryMessenger: messenger)
+      .setStreamHandler(instance.connectivity)
 
     FlutterMethodChannel(name: AppEvents.methodChannelName, binaryMessenger: messenger)
       .setMethodCallHandler(AppEvents.shared.handle)

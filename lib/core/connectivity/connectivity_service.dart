@@ -1,7 +1,8 @@
 import 'dart:async';
 
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:serveeasy_native/serveeasy_native.dart';
 
 /// Tells the app whether it is online.
 ///
@@ -19,16 +20,29 @@ class ConnectivityService extends ChangeNotifier {
   }) : _checkOnline = checkOnline,
        _onlineChanges = onlineChanges;
 
-  factory ConnectivityService.device() {
-    final connectivity = Connectivity();
-    bool anyNetwork(List<ConnectivityResult> results) =>
-        results.any((r) => r != ConnectivityResult.none);
+  /// iOS: `NWPathMonitor` in the native Swift module, over an EventChannel.
+  /// The monitor reports the current state as soon as it starts, so the
+  /// first event is the initial value (assume online if it is slow).
+  factory ConnectivityService.native({EventChannel? channel}) {
+    final updates = (channel ?? const EventChannel(NativeChannels.connectivity))
+        .receiveBroadcastStream()
+        .map((event) => event == true);
     return ConnectivityService(
-      checkOnline: () async =>
-          anyNetwork(await connectivity.checkConnectivity()),
-      onlineChanges: connectivity.onConnectivityChanged.map(anyNetwork),
+      checkOnline: () => updates.first.timeout(
+        const Duration(seconds: 2),
+        onTimeout: () => true,
+      ),
+      onlineChanges: updates,
     );
   }
+
+  /// Platforms without the native module (the Android preview): assume
+  /// online. Offline can still be simulated, and requests that fail with a
+  /// network error still fall back to the cache.
+  factory ConnectivityService.assumeOnline() => ConnectivityService(
+    checkOnline: () async => true,
+    onlineChanges: const Stream.empty(),
+  );
 
   final Future<bool> Function() _checkOnline;
   final Stream<bool> _onlineChanges;

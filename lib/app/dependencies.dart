@@ -61,12 +61,14 @@ class AppDependencies {
     Hive.init(directory.path);
     final cache = await CacheStore.open();
 
-    final connectivity = ConnectivityService.device();
-    await connectivity.start();
-
     // Native Swift modules exist only on iOS. Elsewhere (the Android
     // preview, tests) simple stand-ins keep the app usable.
     final isIOS = defaultTargetPlatform == TargetPlatform.iOS;
+
+    final connectivity = isIOS
+        ? ConnectivityService.native()
+        : ConnectivityService.assumeOnline();
+    await connectivity.start();
 
     final backend = config.isMock ? MockBackend() : null;
     final tokens = TokenHolder();

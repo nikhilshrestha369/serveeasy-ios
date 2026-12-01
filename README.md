@@ -153,6 +153,7 @@ modules.
   - Dynamic Type safe (scrollable layouts).
   - VoiceOver labels on icon buttons, cards and status chips.
   - Lazy lists; images cached and decoded at display size.
+- **Connectivity:** native `NWPathMonitor` in Swift, so the app builds with Xcode 15+. The `connectivity_plus` package was dropped because its current release needs Xcode 26.1.
 - **Logging:** a small wrapper that redacts tokens and emails.
 
 ## Android preview
@@ -160,6 +161,7 @@ modules.
 The native modules are iOS-only (as the brief asks). To preview the Flutter
 UI on Android, the app uses simple stand-ins there:
 - an in-memory token store
+- connectivity assumed online (the Mock controls can still simulate offline)
 - a fixed location in Kathmandu
 - a schematic map instead of MapKit
 - no push notifications

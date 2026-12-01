@@ -13,6 +13,9 @@ abstract final class NativeChannels {
   /// EventChannel: `{lat, lng, accuracy, timestamp}` while listened to.
   static const locationUpdates = 'com.serveeasy/location/updates';
 
+  /// EventChannel: `true` (online) / `false` (offline) from NWPathMonitor.
+  static const connectivity = 'com.serveeasy/connectivity';
+
   /// MethodChannel: `requestPermission`, `getPermissionStatus`.
   static const push = 'com.serveeasy/push';
 
