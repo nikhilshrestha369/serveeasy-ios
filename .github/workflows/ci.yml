@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.44.0
+
+jobs:
+  flutter:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test packages/serveeasy_native/lib
+
+      - run: flutter analyze
+
+      - run: flutter test
+
+  ios:
+    name: iOS Simulator build (compiles the Swift modules)
+    runs-on: macos-15
+    needs: flutter
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - run: flutter pub get
+
+      # Simulator builds need no signing, so no Apple account is required.
+      - name: Build for the iOS Simulator
+        run: flutter build ios --simulator --debug
+
+      - name: Zip Runner.app
+        run: |
+          cd build/ios/iphonesimulator
+          zip -qr Runner-simulator.zip Runner.app
+
+      # Reviewers can install it with:
+      #   unzip Runner-simulator.zip && xcrun simctl install booted Runner.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Runner-simulator
+          path: build/ios/iphonesimulator/Runner-simulator.zip
+          retention-days: 14

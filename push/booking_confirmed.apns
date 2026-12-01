@@ -1,0 +1,14 @@
+{
+  "Simulator Target Bundle": "com.serveeasy.serveeasy",
+  "aps": {
+    "alert": {
+      "title": "Booking confirmed",
+      "body": "Tap & Leak Repair is confirmed. The provider will arrive on time."
+    },
+    "sound": "default"
+  },
+  "type": "booking_confirmed",
+  "booking_id": "b1001",
+  "status": "CONFIRMED",
+  "link": "serveeasy://bookings/b1001"
+}

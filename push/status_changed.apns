@@ -1,0 +1,14 @@
+{
+  "Simulator Target Bundle": "com.serveeasy.serveeasy",
+  "aps": {
+    "alert": {
+      "title": "Booking update",
+      "body": "Your Deep Home Cleaning booking status has changed."
+    },
+    "sound": "default"
+  },
+  "type": "status_changed",
+  "booking_id": "b1000",
+  "status": "IN_PROGRESS",
+  "link": "serveeasy://bookings/b1000"
+}
